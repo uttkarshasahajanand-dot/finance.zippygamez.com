@@ -119,8 +119,9 @@
   }
 
   /**
-   * App traffic = arrived with ?utm_source=<source>.
-   * Same on mobile and desktop. Flag is session-scoped; URL is cleaned after read.
+   * UTM / app traffic = arrived with any utm_* tag.
+   * Same on mobile and desktop. Flag is session-scoped. Only
+   * utm_source=<source> is removed from the URL after it is read.
    */
   function resolveAppVisitor(source) {
     if (!source) return false;
@@ -132,8 +133,7 @@
       /* storage blocked */
     }
 
-    var params = new URLSearchParams(location.search);
-    if (params.get('utm_source') === source) {
+    if (utmEntry) {
       flagged = true;
       appEntry = true;
       try {
@@ -141,6 +141,10 @@
       } catch (e) {
         /* ignore */
       }
+    }
+
+    var params = new URLSearchParams(location.search);
+    if (params.get('utm_source') === source) {
       params.delete('utm_source');
       var qs = params.toString();
       history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);

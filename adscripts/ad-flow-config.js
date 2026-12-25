@@ -4,9 +4,9 @@
  *  Loader: disabled for every visitor and page.
  *  Footer links are excluded (no loader, no ads).
  *
- *  UTM (?utm_source=app):
+ *  UTM (any utm_* tag, e.g. ?utm_source=app):
  *    opening any utm_* link:        rewarded ad on page load (mobile + desktop)
- *    later pages without utm_*:     no rewarded ad on load
+ *    later pages without utm_*:     no rewarded ad on load (still a UTM session)
  *    mobile first 5 card clicks:    rewarded
  *    mobile later clicks:           destination directly
  *    desktop/laptop clicks:         destination directly
